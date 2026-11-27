@@ -155,7 +155,9 @@ class EffpTask(Task):
 
         try:
             user = api.get_user(user_name)
-        except InvalidTitleError:
+            # InvalidTitleError: name given is not a valid page title at all
+            # ValueError: page title is valid but has a (wrong) namespace specified
+        except (InvalidTitleError, ValueError):
             if "{{EFFP|" not in section and "<" not in user_name:
                 new_section += f":{{{{EFFP|note|bot=1}}}} Failed to retrieve details about user <code><nowiki>{user_name}</nowiki></code>! ~~~~\n"
                 edit_summary.append("Failed to load user details")
